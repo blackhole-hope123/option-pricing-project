@@ -12,9 +12,7 @@ def black_scholes_vega(S0, K, T, r, sigma):
 
 
 # Implied volatility by Newton–Raphson approach
-def implied_vol_newton(C_market, S0, K, T, r,
-                      sigma_init=0.2, tol=1e-6, max_iter=100):
-
+def implied_vol_newton(C_market, S0, K, T, r, sigma_init=0.1, tol=1e-6, max_iter=100):
     sigma = sigma_init
 
     for i in range(max_iter):
@@ -24,10 +22,11 @@ def implied_vol_newton(C_market, S0, K, T, r,
         diff = price - C_market
 
         if abs(diff) < tol:
-            return sigma, i+1, True  # converged
+            return sigma, i+1, True  
 
+        # protect the numerical stability
         if vega < 1e-8:
-            return sigma, i+1, False  # failed
+            return sigma, i+1, False  
 
         sigma = sigma - diff / vega
 
@@ -36,8 +35,7 @@ def implied_vol_newton(C_market, S0, K, T, r,
 
 # Implied volatility by bisection approach
 
-def implied_vol_bisection(C_market, S0, K, T, r,
-                         low=1e-6, high=3.0, tol=1e-6, max_iter=100):
+def implied_vol_bisection(C_market, S0, K, T, r, low=1e-6, high=3.0, tol=1e-6, max_iter=100):
 
     for i in range(max_iter):
         mid = 0.5 * (low + high)

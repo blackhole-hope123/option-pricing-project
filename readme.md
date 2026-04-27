@@ -1,50 +1,63 @@
 # Monte Carlo Option Pricing & Implied Volatility
 
-## Overview
-This project implements a Monte Carlo simulation framework for pricing European call options under the Black–Scholes model and compares results from different numerical methods with the analytical solution.
+This project implements and analyzes numerical methods for European option pricing and implied volatility under the Black–Scholes framework.
 
-The project also studies convergence behavior and variance reduction using antithetic sampling.
-
----
-
-## Methods
-
-### 1. Black–Scholes Analytical Pricing
-Closed-form solution used as a benchmark for Monte Carlo estimates.
-
-### 2. Monte Carlo Simulation
-Simulates terminal asset prices under the geometric Brownian motion assumption:
-
-- Direct sampling of terminal distribution
-- Optional antithetic variance reduction
-
-### 3. Variance Reduction
-Implemented antithetic variates to reduce estimator variance and improve convergence stability.
+It focuses on understanding convergence behavior, variance reduction techniques, and numerical root-finding methods.
 
 ---
 
-## Numerical Experiments
+## 🔍 Key Components
 
-- Compared Monte Carlo estimates with analytical Black–Scholes price
-- Studied convergence behavior as a function of simulation size (10² to 10⁶)
-- Analyzed absolute pricing error vs sample size
-
----
-
-## Key Results
-
-- Monte Carlo estimator converges to analytical solution as sample size increases
-- Antithetic variates improve variance reduction and stabilize convergence
+### 1. Monte Carlo Option Pricing
+- Simulates European call option prices using Monte Carlo methods
+- Compares numerical results against the analytical Black–Scholes solution
+- Studies convergence behavior as the number of simulations increases
 
 ---
 
-## Visualization
-
-- Monte Carlo convergence curve
-- Log-log error decay vs sample size
+### 2. Variance Reduction Techniques
+- Implements antithetic variates and control variates
+- Compares their impact on estimator variance and efficiency
+- Demonstrates significant variance reduction compared to standard Monte Carlo
 
 ---
 
+### 3. Implied Volatility Estimation
+- Computes implied volatility from market prices using:
+  - Newton’s method
+  - Bisection method
+- Compares convergence speed and numerical stability of both methods
+
+---
+
+## 📊 Key Insights
+
+- Monte Carlo error decreases approximately at rate \(O(N^{-1/2})\)
+- Variance reduction techniques significantly improve estimator efficiency
+- Newton’s method converges faster but is sensitive to initialization
+- Bisection is more robust but slower
+
+---
+
+## 📁 Project Structure
+
+- `pricing.py` — Black–Scholes pricing and Monte Carlo implementation  
+- `implied_vol.py` — Implied volatility solvers (Newton & bisection)  
+- `notebook.ipynb` — Experiments, visualization, and analysis  
+- `plots` — Plots and results
+
+---
+
+## ⚙️ Methods Summary
+
+- Black–Scholes closed-form pricing  
+- Monte Carlo simulation  
+- Antithetic variates  
+- Control variates  
+- Newton’s method for root finding  
+- Bisection method  
+
+---
 ## Tech Stack
 
 - Python
